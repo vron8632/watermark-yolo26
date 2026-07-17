@@ -1,0 +1,18 @@
+# Data
+data/
+
+# Models
+*.pt
+
+# Results
+results/*.json
+results/weights/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.idea/
+.vscode/
