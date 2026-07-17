@@ -1,41 +1,50 @@
-# Watermark-YOLO26: Content-Adaptive Image Watermarking via YOLO26 Instance Segmentation
+# Watermark-YOLO26: Content-Adaptive DCT-QIM Watermarking
 
-**MMM 2027 Submission**
+**MMM 2027 Submission** — YOLO26-seg guided content-adaptive DCT-QIM watermarking.
 
-## Overview
-This project proposes a content-adaptive image watermarking framework that leverages YOLO26-seg (ultralytics) instance segmentation to guide DCT-domain Quantization Index Modulation (QIM) watermark embedding. Semantic instances detected by YOLO26 receive higher embedding strength, while background regions receive lower strength — enabling graceful degradation under localized tampering.
+## Innovation
+YOLO26-seg detects semantic instances → generates strength map → DCT-QIM embeds 64-bit message with instance-aware strength → weighted voting extraction.
 
-## Core Innovation
-- **YOLO26-seg → Instance-aware strength map** → Content-adaptive watermark embedding
-- **DCT-QIM** → Classic robust watermarking with 99.5% bit accuracy
-- **Blind extraction** → No original image required at detection
+## Results (200 COCO images, delta=15)
+
+| Experiment | Bit Accuracy |
+|:-----------|:------------:|
+| Uniform embedding | **99.6%** |
+| JPEG q=95 | **99.4%** |
+| JPEG q=75 | **99.2%** |
+| JPEG q=50 | 74.4% |
+| Noise σ=0.01 | **99.2%** |
+| Noise σ=0.02 | **98.8%** |
+| Noise σ=0.05 | 84.0% |
+| Capacity 256 bits | **98.4%** |
+| PSNR | **45.9 dB** |
 
 ## Quick Start
 ```bash
-pip install ultralytics opencv-python pywavelets numpy pillow tqdm
-python run_experiments.py
+pip install -r requirements.txt
+python code/run_experiments.py
 ```
 
-## Results (100 COCO images, delta=15)
-| Experiment | Bit Accuracy |
-|:-----------|:------------:|
-| Uniform embedding | **99.5%** |
-| JPEG q=75 | **99.0%** |
-| JPEG q=50 | 73.9% |
-| Gaussian noise σ=0.01 | **99.1%** |
-| Gaussian noise σ=0.05 | 84.1% |
-
-## Repository Structure
+## Structure
 ```
 watermark-yolo26/
-├── README.md
-├── requirements.txt
 ├── code/
-│   ├── dct_watermark.py      ← DCT-QIM embedder/extractor
-│   ├── strength_map.py       ← YOLO26-seg strength map generator
-│   ├── run_experiments.py    ← One-click experiment suite
-│   └── utils.py              ← Helper functions
-├── data/                     ← ✅ Already prepared (symlinks to existing)
+│   ├── dct_watermark.py    ← DCT-QIM embedder/extractor
+│   ├── strength_map.py     ← YOLO26-seg strength map
+│   └── run_experiments.py  ← Full experiment suite
+├── prompts/                ← Figure prompts for GPT Image2
+├── latex/                  ← LNCS template (cls + bst)
 ├── results/
-└── figures/
+├── README.md
+└── requirements.txt
+```
+
+## Citation
+```
+@inproceedings{ouyang2027watermark,
+  title={Content-Adaptive Image Watermarking via YOLO Instance Segmentation},
+  author={Ouyang, Pan and Ouyang, Junlin},
+  booktitle={MMM},
+  year={2027}
+}
 ```
